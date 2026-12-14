@@ -7,10 +7,9 @@ check-in, see how your logged numbers moved, and get the sourced protocol for
 the habit to work on next.
 
 It works with any assistant that supports remote MCP servers — Claude,
-ChatGPT and others — because the service itself is one server:
-**`https://agegen.ai/mcp`**. This repository holds the server address, the
-skills that teach an assistant how to run the quiz and the check-in, and the
-Claude plugin manifest.
+ChatGPT and others — because the service itself is one server at
+https://agegen.ai/mcp. This plugin adds three skills that teach an
+assistant how to run the quiz, the check-in and a weekly review.
 
 **Educational wellness content, not medical advice, and not a medical test.**
 It describes habits you report; it never assesses your body.
@@ -19,30 +18,25 @@ It describes habits you report; it never assesses your body.
 
 | Part | What it does |
 |---|---|
-| MCP server `https://agegen.ai/mcp` | 12 tools (below) |
-| Skill `prime-age-quiz` | runs the twelve questions one at a time and reports the result |
-| Skill `daily-checkin` | today's morning or evening questions, saved to your account |
-| Skill `weekly-review` | how your number and measurements moved, and one next step |
+| The Prime Age server, https://agegen.ai/mcp | 12 tools (below) |
+| Skill prime-age-quiz | runs the twelve questions one at a time and reports the result |
+| Skill daily-checkin | today's morning or evening questions, saved to your account |
+| Skill weekly-review | how your number and measurements moved, and one next step |
 
-**Without an account:** `prime_age_questions`, `prime_age_calculate`,
-`protocol_search`. Nothing is stored.
+**Without an account:** prime_age_questions, prime_age_calculate,
+protocol_search. Nothing is stored.
 
 **With your Prime Age account** (sign in with Telegram the first time a tool
-needs it): `get_my_prime_age`, `get_my_levers`, `get_checkin`,
-`submit_checkin`, `get_my_trends`, `log_metrics`, `get_route`, `set_goal`,
-`save_quiz_result`. The assistant writes to your account only when you ask it to.
+needs it): get_my_prime_age, get_my_levers, get_checkin,
+submit_checkin, get_my_trends, log_metrics, get_route, set_goal,
+save_quiz_result. The assistant writes to your account only when you ask it to.
 
 ## Connect
 
-| Assistant | How |
-|---|---|
-| **Claude Code** | `/plugin marketplace add AgeGenAI/primeage`, then `/plugin install agegen-prime-age@agegen` |
-| **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://agegen.ai/mcp` |
-| **ChatGPT** | Settings → Apps & Connectors → Advanced → Developer mode on; then Create → URL `https://agegen.ai/mcp`, authentication OAuth (paid plans) |
-| **Any other MCP client** | Add a remote (Streamable HTTP) server at `https://agegen.ai/mcp`; sign-in is standard OAuth 2.1 with PKCE |
-
-The skills in `skills/` are plain `SKILL.md` files and can be used by any
-assistant that reads them.
+Install the plugin from Claude's plugin directory. In any other assistant
+that supports remote MCP servers, add the server address
+https://agegen.ai/mcp; signing in is standard OAuth with Telegram's own
+login page.
 
 ## Try
 
@@ -76,6 +70,6 @@ Method: https://agegen.ai/prime-age-methodology/ · Support: info@agegen.ai
 
 ## License
 
-MIT for the contents of this repository (the manifests, skills and
+MIT for the contents of this repository (the plugin description, skills and
 documentation). The Prime Age service, its data and the AgeGen name are not
 covered by it.
